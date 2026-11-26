@@ -2,7 +2,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChang
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { withInMemoryScrolling } from '@angular/router';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'
+// import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { registerLocaleData } from '@angular/common';
@@ -24,7 +24,6 @@ export const appConfig: ApplicationConfig = {
 			}),
 		),
 		provideHttpClient(),
-		provideAnimationsAsync(),
 		providePrimeNG({
             theme: {
                 preset: Aura
