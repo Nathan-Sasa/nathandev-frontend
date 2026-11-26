@@ -1,10 +1,9 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection, LOCALE_ID } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { withInMemoryScrolling } from '@angular/router';
-// import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'
-import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeuix/themes/aura';
+import { provideOptimus } from '@openng/optimus-ui/config';
+import { NathandevPreset } from './core/theme/nathandev-preset';
 import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
 
@@ -23,10 +22,13 @@ export const appConfig: ApplicationConfig = {
 				anchorScrolling: 'enabled',
 			}),
 		),
-		provideHttpClient(),
-		providePrimeNG({
+		provideHttpClient(withXhr()),
+		provideOptimus({
             theme: {
-                preset: Aura
+                preset: NathandevPreset,
+				options: {
+					darkModeSelector: '.dark',
+				}
             }
         }),
 		{ provide: LOCALE_ID, useValue: 'fr-FR' },
