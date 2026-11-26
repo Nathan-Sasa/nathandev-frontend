@@ -3,12 +3,12 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Monga-bus": {
+    "Nathandev": {
       "projectType": "application",
       "schematics": {},
       "root": "",
       "sourceRoot": "src",
-      "prefix": "monga",
+      "prefix": "nth",
       "architect": {
         "build": {
           "builder": "@angular/build:application",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Monga-bus:build:production"
+              "buildTarget": "Nathandev:build:production"
             },
             "development": {
-              "buildTarget": "Monga-bus:build:development"
+              "buildTarget": "Nathandev:build:development"
             }
           },
           "defaultConfiguration": "development"
