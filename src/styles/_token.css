@@ -32,10 +32,10 @@
     --transition-morph: cubic-bezier(0.075, 0.82, 0.165, 1);
 
     /* Z-index */
-    --zi-header: 100;
-    --zi-dropdown: 200;
-    --zi-overlay: 300;
-    --zi-modal: 400;
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
 }
 
 /* ========================================
@@ -52,6 +52,8 @@ Génère les classes utilitaires
     /* Fonts */
     --font-sans: "Poppins Regular", sans-serif;
     --font-mono: "JetBrains Mono", monospace;
+    --font-doto: "Doto", sans-serif;
+    --font-bungee: "Bungee", "Poppins Bold", monospace;
 
     /* Semantic colors */
     --color-nth-background: var(--nth-background);
@@ -78,9 +80,9 @@ Génère les classes utilitaires
     --spacing-lg: var(--space-lg);
     --spacing-xl: var(--space-xl);
     --spacing-big: var(--space-big);
-
     --spacing-section-x: var(--spacing-section-x);
     --spacing-section-y: var(--spacing-section-y);
+
 
     /* Typography */
     --text-hero: clamp(2.5rem, 6vw, 4rem);
@@ -111,8 +113,8 @@ Génère les classes utilitaires
     --height-header: var(--header-height);
 
     /* Z-index */
-    --z-header: var(--zi-header);
-    --z-dropdown: var(--zi-dropdown);
-    --z-overlay: var(--zi-overlay);
-    --z-modal: var(--zi-modal);
+    --z-index-header: var(--z-header);
+    --z-index-dropdown: var(--z-dropdown);
+    --z-index-overlay: var(--z-overlay);
+    --z-index-modal: var(--z-modal);
 }

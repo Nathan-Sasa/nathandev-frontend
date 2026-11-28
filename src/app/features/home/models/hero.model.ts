@@ -1,5 +1,5 @@
-import { IMedia } from "../../../core/models/media.model"
-import { ITools } from "../../../core/models/tools.model"
+import { IMedia } from "../../../shared/models/media.model"
+import { ITools } from "../../../shared/models/tools.model"
 
 export interface IHeroContent {
     avatar: string

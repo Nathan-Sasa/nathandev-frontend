@@ -1,0 +1,1 @@
+export type sizes = 'small' | 'large' | 'xlarge' | 'default'

@@ -43,6 +43,198 @@ export const NathandevPreset = definePreset(Aura, {
             800: '{corail.800}',
             900: '{corail.900}',
             950: '{corail.950}'
+        },
+        secondary: {
+            50: '{teal.50}',
+            100: '{teal.100}',
+            200: '{teal.200}',
+            300: '{teal.300}',
+            400: '{teal.400}',
+            500: '{teal.500}',
+            600: '{teal.600}',
+            700: '{teal.700}',
+            800: '{teal.800}',
+            900: '{teal.900}',
+            950: '{teal.950}'
+        },
+        colorScheme: {
+            light : {
+
+            }
         }
+    },
+    components: {
+        button: {
+            colorScheme: {
+                light: {
+                    text: {
+                        success: {
+                            color: '{teal.600}',
+                            hoverBackground: '{teal.50}',
+                            activeBackground: '{teal.100}',
+                        },
+                        warn: {
+                            color: '{gold.600}',
+                            hoverBackground: '{gold.50}',
+                            activeBackground: '{gold.100}',
+                        },
+                        danger: {
+                            color: '{dangers.500}',
+                        }
+                    },
+                    outlined: {
+                        success: {
+                            color: '{teal.600}',
+                            borderColor: '{teal.600}',
+                            hoverBackground: '{teal.50}',
+                            activeBackground: '{teal.100}',
+                        },
+                        // info: {
+                        //     color: '{warning.500}',
+                        //     borderColor: '{waring.500}',
+                        //     hoverBackground: '{gold.50}',
+                        //     activeBackground: '{gold.100}',
+                        // },
+                        danger: {
+                            color: '{dangers.500}',
+                            borderColor: '{dangers.500}',
+                            hoverBackground: '{primary.50}',
+                            activeBackground: '{primary.100}',
+                        }
+                    },
+                    root: {
+                        borderRadius: '8px',
+                        success: {
+                            background: '{teal.600}',
+                            borderColor: '{teal.600}',
+                            hoverBackground: '{teal.700}',
+                            hoverBorderColor: '{teal.700}',
+                            activeBackground: '{teal.800}',
+                            activeBorderColor: '{teal.800}',
+                        },
+                        warn: {
+                            background: '{warning.500}',
+                            borderColor: '{warning.500}',
+                            hoverBackground: '{gold.500}',
+                            hoverBorderColor: '{gold.500}',
+                            activeBackground: '{gold.600}',
+                            activeBorderColor: '{gold.600}',
+                        },
+                        danger: {
+                            background: '{dangers.500}',
+                            borderColor: '{dangers.500}',
+                            hoverBackground: '{gold.700}',
+                            hoverBorderColor: '{gold.700}',
+                            activeBackground: '{gold.800}',
+                            activeBorderColor: '{gold.800}',
+                        },
+                        // info: {
+                        //     background: '{gold.600}',
+                        //     borderColor: '{gold.600}',
+                        //     hoverBackground: '{gold.700}',
+                        //     hoverBorderColor: '{gold.700}',
+                        //     activeBackground: '{gold.800}',
+                        //     activeBorderColor: '{gold.800}',
+                        // }
+                    }
+                },
+                dark: {
+                    text: {
+                        success: {
+                            color: '{teal.600}',
+                            hoverBackground: '{teal.950}',
+                            activeBackground: '{teal.900}',
+                        },
+                        warn: {
+                            color: '{gold.600}',
+                            hoverBackground: '{gold.950}',
+                            activeBackground: '{gold.900}',
+                        },
+                        danger: {
+                            color: '{dangers.500}',
+                        }
+                    },
+                    outlined: {
+                        success: {
+                            color: '{teal.600}',
+                            borderColor: '{teal.600}',
+                            hoverBackground: '{teal.950}',
+                            activeBackground: '{teal.900}',
+                        },
+                        // info: {
+                        //     color: '{warning.500}',
+                        //     borderColor: '{waring.500}',
+                        //     hoverBackground: '{gold.950}',
+                        //     activeBackground: '{gold.900}',
+                        // },
+                        danger: {
+                            color: '{dangers.500}',
+                            borderColor: '{dangers.500}',
+                            hoverBackground: '{primary.950}',
+                            activeBackground: '{primary.900}',
+                        }
+                    },
+                    root: {
+                        borderRadius: '8px',
+                        primary: {
+                            color: '#F7F2EC',
+                            hoverColor: '#F7F2EC',
+                            activeColor: '#F7F2EC',
+                            background: '{welkom.600}',
+                            borderColor: '{welkom.600}',
+                            hoverBackground: '{welkom.700}',
+                            hoverBorderColor: '{welkom.700}',
+                            activeBackground: '{welkom.800}',
+                            activeBorderColor: '{welkom.800}',
+                        },
+                        success: {
+                            color: '#F7F2EC',
+                            hoverColor: '#F7F2EC',
+                            activeColor: '#F7F2EC',
+                            background: '{teal.700}',
+                            borderColor: '{teal.700}',
+                            hoverBackground: '{teal.800}',
+                            hoverBorderColor: '{teal.800}',
+                            activeBackground: '{teal.900}',
+                            activeBorderColor: '{teal.900}',
+                        },
+                        warn: {
+                            color: '#F7F2EC',
+                            hoverColor: '#F7F2EC',
+                            activeColor: '#F7F2EC',
+                            background: '{warning.500}',
+                            borderColor: '{warning.500}',
+                            hoverBackground: '{gold.500}',
+                            hoverBorderColor: '{gold.500}',
+                            activeBackground: '{gold.600}',
+                            activeBorderColor: '{gold.600}',
+                        },
+                        danger: {
+                            color: '#F7F2EC',
+                            hoverColor: '#F7F2EC',
+                            activeColor: '#F7F2EC',
+                            background: '{dangers.500}',
+                            borderColor: '{dangers.500}',
+                            hoverBackground: '{gold.700}',
+                            hoverBorderColor: '{gold.700}',
+                            activeBackground: '{gold.800}',
+                            activeBorderColor: '{gold.800}',
+                        },
+                        // info: {
+                        //     color: '#F7F2EC',
+                        //     hoverColor: '#F7F2EC',
+                        //     activeColor: '#F7F2EC',
+                        //     background: '{gold.600}',
+                        //     borderColor: '{gold.600}',
+                        //     hoverBackground: '{gold.700}',
+                        //     hoverBorderColor: '{gold.700}',
+                        //     activeBackground: '{gold.800}',
+                        //     activeBorderColor: '{gold.800}',
+                        // }
+                    }
+                }
+
+            }
+        },
     }
 });

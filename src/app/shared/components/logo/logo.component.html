@@ -1,0 +1,28 @@
+<span
+    class="flex items-center gap-lg"
+    >
+    <span
+        class="nth-logo font-bungee text-nth-primary font-bold flex items-center justify-center py-xs px-md border-3 border-nth-secondary rounded-md"
+        [ngClass]="{
+            'text-hero': size() === 'xlarge',
+            'text-h2': size() === 'large',
+            'text-h3': size() === 'default',
+            'text-h4': size() === 'small'
+        }"
+        >
+        {{initial()}}
+    </span>
+    @if (hasLabel()){
+        <p 
+            class="text-nth-primary"
+            [ngClass]="{
+                'text-hero': size() === 'xlarge',
+                'text-h2': size() === 'large',
+                'text-h3': size() === 'default',
+                'text-h4': size() === 'small'
+            }"
+            >
+            {{label()}}
+        </p>
+    }
+</span>

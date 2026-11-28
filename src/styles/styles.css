@@ -6,9 +6,12 @@
 @import "@openng/icons/openng-icons.css";
 
 /* Global reset */
-@import "../src/styles/_token.css";
+/* @import "../src/styles/_token.css";
 @import "../src/styles/_themes.css";
-@import "../src/styles/_typography.css";
+@import "../src/styles/_typography.css"; */
+@import "./_token.css";
+@import "./_themes.css";
+@import "./_typography.css";
 
 
 *,
@@ -29,9 +32,9 @@ body {
     margin: 0;
     background-color: var(--nth-background);
     /* color: var(--color-text); */
-    transition:
+    /* transition:
         background-color var(--transition-normal),
-        color var(--transition-normal);
+        color var(--transition-normal); */
 }
 
 button,

@@ -22,6 +22,18 @@
     font-family: 'Poppins Bold';
     src: url('../../public/assets/fonts/poppins/Poppins-Bold.ttf');
 }
+@font-face {
+    font-family: 'Doto';
+    src: url('../../public/assets/fonts/doto/Doto-VariableFont_ROND\,wght.ttf')
+}
+@font-face {
+    font-family: 'Bungee';
+    src: url('../../public/assets/fonts/bungee/Bungee-Regular.ttf')
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../../public/assets/fonts/jet-brains/JetBrainsMono-VariableFont_wght.ttf')
+}
 
 
 /* ========================================

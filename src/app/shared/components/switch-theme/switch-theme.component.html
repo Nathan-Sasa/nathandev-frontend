@@ -1,0 +1,17 @@
+<div class="flex items-center gap-xs">
+    <p-button
+        [icon]="icon"
+        severity="secondary"
+        routerLink="/auth"
+        (onClick)="changeMode()"
+        size="small" 
+        class="*:border-2 *:border-wlk-border!"
+    />
+    @if (hasText()) {
+        <span (click)="changeMode()" class="cursor-pointer">
+            <p>
+                {{text}}
+            </p>
+        </span>
+    }
+</div>
