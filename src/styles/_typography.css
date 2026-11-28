@@ -90,30 +90,3 @@ a {
 a:hover {
     color: var(--brand-corail);
 }
-
-
-
-/* body {
-    font-family: var(--font-sans);
-    font-size: var(--text-base);
-    line-height: 1.6;
-    color: var(--text-primary);
-}
-
-h1, h2, h3, h4 {
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.035em;
-}
-
-h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-}
-
-h2 {
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-}
-
-code, pre {
-    font-family: var(--font-mono);
-} */

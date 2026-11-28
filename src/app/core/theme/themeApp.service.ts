@@ -1,139 +1,172 @@
-import { Injectable, signal, computed, PLATFORM_ID, inject } from "@angular/core";
-import { isPlatformBrowser, DOCUMENT } from "@angular/common";
-import { BehaviorSubject } from "rxjs";
-// import { App } from "../../app";
+
+import {
+  Injectable,
+  signal,
+  computed,
+  PLATFORM_ID,
+  inject,
+  DestroyRef
+} from '@angular/core';
+
+import { isPlatformBrowser, DOCUMENT } from '@angular/common';
 
 export enum AppTheme {
-    Light = 'light',
-    Dark = 'dark',
-    System = 'system'
+  Light = 'light',
+  Dark = 'dark',
+  System = 'system'
 }
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class ThemeAppService {
+
     private readonly localStorageKey = 'theme-preference';
+
     private readonly platformId = inject(PLATFORM_ID);
     private readonly document = inject(DOCUMENT);
+    private readonly destroyRef = inject(DestroyRef);
 
-    // Etat interne du thème ------------------------------------------------------------
-    private _currentThemePreference = signal<AppTheme | null>(null);
+    // Préférence choisie par l'utilisateur
+    private readonly _currentThemePreference = signal<AppTheme>(
+        AppTheme.System
+    );
 
-    // Thème effectif appliqué (dark ou light) =====
-    public readonly actualTheme = computed(() =>{
+    // Préférence actuelle du système d'exploitation
+    private readonly _systemPrefersDark = signal(false);
+
+    // Préférence exposée en lecture seule
+    readonly themeDisplay = this._currentThemePreference.asReadonly();
+
+    // Thème réellement appliqué à l'application
+    readonly actualTheme = computed<AppTheme>(() => {
         const preference = this._currentThemePreference();
-        if(preference === AppTheme.Dark) return AppTheme.Dark;
-        if(preference === AppTheme.Light) return AppTheme.Light;
 
-        //  Si System, vérifier la préférence OS =====================
-        return this.prefersDarkScheme() ? AppTheme.Dark : AppTheme.Light;
-    })
+        if (preference === AppTheme.Dark) {
+            return AppTheme.Dark;
+        }
 
-    // Pour l'affichage dans 'UI ----------------------------------------------------------------------
-    public readonly themeDisplay = this._currentThemePreference.asReadonly();
+        if (preference === AppTheme.Light) {
+            return AppTheme.Light;
+        }
 
-    // map theme --------------------------------------------------------
-    private dark$ = new BehaviorSubject<boolean>(false)
-    readonly isDark$ = this.dark$.asObservable()
+        return this._systemPrefersDark()
+        ? AppTheme.Dark
+        : AppTheme.Light;
+    });
 
-    constructor( ){
-        if(isPlatformBrowser(this.platformId)){
-            // logique d'initialisation (SSR safe)
+    // État booléen pratique pour les composants
+    readonly isDark = computed(
+        () => this.actualTheme() === AppTheme.Dark
+    );
+
+    constructor() {
+        if (isPlatformBrowser(this.platformId)) {
             this.initializeTheme();
+            this.listenToSystemTheme();
         }
     }
 
-    private prefersDarkScheme(): boolean {
-        if(isPlatformBrowser(this.platformId)){
-            return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // Initialisation du thème
+    private initializeTheme(): void {
+        const storagePreference = this.getStoredPreference();
+
+        this._currentThemePreference.set(
+            storagePreference ?? AppTheme.System
+        );
+
+        const window = this.document.defaultView;
+
+        if (window) {
+            this._systemPrefersDark.set(
+                window.matchMedia('(prefers-color-scheme: dark)').matches
+            );
         }
-        return false
+
+        this.applyTheme();
     }
 
-    private initializeTheme(): void{
-        const storagePreference = localStorage.getItem(this.localStorageKey) as AppTheme;
+    // Récupération sécurisée de la préférence enregistrée
+    private getStoredPreference(): AppTheme | null {
+        try {
+            const stored = this.document.defaultView
+                ?.localStorage.getItem(this.localStorageKey);
 
-        let initializeTheme: AppTheme;
-        if(storagePreference && Object.values(AppTheme).includes(storagePreference)){
-            initializeTheme = storagePreference;
-        }else{
-            initializeTheme = AppTheme.System
-        }
-
-        this._currentThemePreference.set(initializeTheme)
-        this.applyTheme(this.actualTheme())
-
-        // Ecouter les changements système si le thème est System
-        if(initializeTheme === AppTheme.System){
-            this.setupSystemThemeListerner()
-        }
-    }
-
-    // Applique la class 'dark' à l'élément <html> ------------------------------------
-    private applyTheme(theme: AppTheme): void {
-        if(!isPlatformBrowser(this.platformId)) return;
-
-        console.log('Applying theme:', theme);
-        this.appMapTheme(this.actualTheme())
-        this.current
-
-        if(theme === AppTheme.Dark){
-            this.document.documentElement.classList.add('dark')
-            
-        }else{
-            this.document.documentElement.classList.remove('dark')
-        }
-    }
-    
-    // mapTheme ------------------------------------------------------------------------------
-    public appMapTheme(theme: AppTheme){
-        this.dark$.next(theme === AppTheme.Dark);
-        // this.mapLoad.initMap()
-    }
-
-    // Gérer l'écoute du changement de préférence OS ------------------------
-    private setupSystemThemeListerner(): void{
-        if(!isPlatformBrowser(this.platformId)) return;
-
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) =>{
-            // Appliquer la nouvelle préférence OS seulement si le mode est toujours 'System'
-            if(this._currentThemePreference() == AppTheme.System){
-                this.applyTheme(e.matches ? AppTheme.Dark : AppTheme.Light)
+            if (stored && Object.values(AppTheme).includes(stored as AppTheme)) {
+                return stored as AppTheme;
             }
-        })
+        } catch {
+            // localStorage peut être indisponible selon le navigateur
+        }
+
+        return null;
     }
 
-    public setLightTheme(): void{
-        this.setTheme(AppTheme.Light)
+    // Application du thème sur l'élément HTML
+    private applyTheme(): void {
+        if (!isPlatformBrowser(this.platformId)) return;
+
+        this.document.documentElement.setAttribute(
+            'data-theme',
+            this.actualTheme()
+        );
+        this.document.documentElement.classList.remove(...Object.values(AppTheme));
+        this.document.documentElement.classList.add(this.actualTheme());
     }
 
-    public setDarkTheme(): void{
-        this.setTheme(AppTheme.Dark)
+    // Écoute des changements de préférence système
+    private listenToSystemTheme(): void {
+        const window = this.document.defaultView;
+
+        if (!window) return;
+
+        const mediaQuery = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+        );
+
+        const listener = (event: MediaQueryListEvent): void => {
+            this._systemPrefersDark.set(event.matches);
+
+            if (this.themeDisplay() === AppTheme.System) {
+                this.applyTheme();
+            }
+        };
+
+        mediaQuery.addEventListener('change', listener);
+
+        // Nettoyage de l'écouteur à la destruction du service
+        this.destroyRef.onDestroy(() => {
+            mediaQuery.removeEventListener('change', listener);
+        });
     }
 
-    public setSystemTheme(): void{
-        this.setTheme(AppTheme.System)
+    // Méthodes publiques de changement de thème
+    setLightTheme(): void {
+        this.setTheme(AppTheme.Light);
     }
 
-    private setTheme(preference: AppTheme): void{
-        if(!isPlatformBrowser(this.platformId)) return
-
-        this._currentThemePreference.set(preference)
-
-        // Mettre à jour localstorage
-        localStorage.setItem(this.localStorageKey, preference);
-
-        // Aplliquer le nouveau thème (qui recalcule avec 'actualTheme')
-        this.applyTheme(this.actualTheme())
+    setDarkTheme(): void {
+        this.setTheme(AppTheme.Dark);
     }
 
-    get current(): boolean{
-        let dark = false
-        this.isDark$.subscribe(p =>{
-            dark = p
-        })
+    setSystemTheme(): void {
+        this.setTheme(AppTheme.System);
+    }
 
-        return dark
+    private setTheme(preference: AppTheme): void {
+        if (!isPlatformBrowser(this.platformId)) return;
+
+        this._currentThemePreference.set(preference);
+
+        try {
+            this.document.defaultView?.localStorage.setItem(
+                this.localStorageKey,
+                preference
+            );
+        } catch {
+            // L'application continue même si le stockage est indisponible
+        }
+
+        this.applyTheme();
     }
 }
