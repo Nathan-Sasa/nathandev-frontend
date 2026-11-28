@@ -1,24 +1,21 @@
-
 import {
-  Injectable,
-  signal,
-  computed,
-  PLATFORM_ID,
-  inject,
-  DestroyRef
+    Service,
+    signal,
+    computed,
+    PLATFORM_ID,
+    inject,
+    DestroyRef
 } from '@angular/core';
 
 import { isPlatformBrowser, DOCUMENT } from '@angular/common';
 
 export enum AppTheme {
-  Light = 'light',
-  Dark = 'dark',
-  System = 'system'
+    Light = 'light',
+    Dark = 'dark',
+    System = 'system'
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class ThemeAppService {
 
     private readonly localStorageKey = 'theme-preference';
