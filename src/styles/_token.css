@@ -1,2 +1,118 @@
-@import "primeicons/primeicons.css";
-@import "tailwindcss";
+/* ========================================
+    DESIGN TOKENS
+    NATHANDEV — DESIGN TOKENS
+======================================== */
+
+:root {
+    /* Brand */
+    --brand-corail: #E88970;
+    --brand-teal: #287C78;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 24px;
+    --space-big: 48px;
+
+    --spacing-section-x: clamp(1rem, 5vw, 2rem);
+    --spacing-section-y: clamp(3rem, 10vw, 6rem);
+
+    /* Layout */
+    --container-width: 1120px;
+    --container-padding: clamp(1rem, 5vw, 2rem);
+    --header-height: 76px;
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
+
+    --transition-morph: cubic-bezier(0.075, 0.82, 0.165, 1);
+
+    /* Z-index */
+    --zi-header: 100;
+    --zi-dropdown: 200;
+    --zi-overlay: 300;
+    --zi-modal: 400;
+}
+
+/* ========================================
+TAILWIND THEME
+Génère les classes utilitaires
+======================================== */
+
+@custom-variant dark (&:where(
+    [data-theme="dark"],
+    [data-theme="dark"] *
+));
+
+@theme {
+    /* Fonts */
+    --font-sans: "Poppins Regular", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    /* Semantic colors */
+    --color-nth-background: var(--nth-background);
+    --color-nth-surface: var(--nth-surface);
+    --color-nth-surface-muted: var(--nth-surface-muted);
+
+    --color-nth-content: var(--nth-content);
+    --color-nth-muted: var(--nth-muted);
+    --color-nth-border: var(--nth-border);
+
+    --color-nth-primary: var(--nth-primary);
+    --color-nth-secondary: var(--nth-secondary);
+
+    --color-nth-success: var(--nth-success);
+    --color-nth-warning: var(--nth-warning);
+    --color-nth-danger: var(--nth-danger);
+    --color-nth-info: var(--nth-info);
+    --color-nth-active: var(--nth-active);
+
+    /* Spacing */
+    --spacing-xs: var(--space-xs);
+    --spacing-sm: var(--space-sm);
+    --spacing-md: var(--space-md);
+    --spacing-lg: var(--space-lg);
+    --spacing-xl: var(--space-xl);
+    --spacing-big: var(--space-big);
+
+    --spacing-section-x: var(--spacing-section-x);
+    --spacing-section-y: var(--spacing-section-y);
+
+    /* Typography */
+    --text-hero: clamp(2.5rem, 6vw, 4rem);
+    --text-h1: clamp(2rem, 4vw, 2.75rem);
+    --text-h2: clamp(1.75rem, 3vw, 2.25rem);
+    --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+    --text-h4: 1.2rem;
+
+    --text-base: 1rem;
+    --text-small: 0.875rem;
+    --text-label: 0.8rem;
+
+    /* Radius */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+
+    /* Shadows */
+    --shadow-nth-sm: 0 1px 3px rgb(0 0 0 / 8%);
+    --shadow-nth-md: 0 4px 12px rgb(0 0 0 / 10%);
+    --shadow-nth-lg: 0 12px 30px rgb(0 0 0 / 14%);
+
+    /* Layout */
+   --container-width: var(--container-width);
+    --container-padding: var(--container-padding);
+    --height-header: var(--header-height);
+
+    /* Z-index */
+    --z-header: var(--zi-header);
+    --z-dropdown: var(--zi-dropdown);
+    --z-overlay: var(--zi-overlay);
+    --z-modal: var(--zi-modal);
+}

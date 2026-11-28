@@ -1,0 +1,158 @@
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+/* Tailwind CSS */
+@import "tailwindcss";
+@import "@openng/icons/openng-icons.css";
+
+/* Global reset */
+@import "../src/styles/_token.css";
+@import "../src/styles/_themes.css";
+@import "../src/styles/_typography.css";
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--nth-background);
+    /* color: var(--color-text); */
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background-color: var(--brand-primary);
+    color: #11141B;
+}
+
+.nth-muted::selection {
+    background: transparent;
+    color: var(--text-nth-content-muted);
+}
+
+/* Main container */
+.nth-container {
+    width: min(
+        calc(100% - (var(--container-padding) * 2)),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+}
+
+/* Accessible focus */
+:focus-visible {
+    outline: 3px solid var(--brand-secondary);
+    outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* *,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--bg-primary);
+    font-size: var(--text-base);
+    color: var(--text-primary);
+    transition:
+        background-color 200ms ease,
+        color 200ms ease;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: min(
+        calc(100% - 40px),
+        var(--container-width)
+    );
+    margin-inline: auto;
+}
+
+.muted::selection {
+    background: transparent;
+    color: var(--text-nth-content-muted);
+}
+
+::selection {
+    background: var(--brand-primary);
+    color: #171B22;
+    color: var(--brand-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+} */

@@ -27,7 +27,9 @@ export const appConfig: ApplicationConfig = {
             theme: {
                 preset: NathandevPreset,
 				options: {
-					darkModeSelector: '.dark',
+					prefix: 'nth',
+					darkModeSelector: '[data-theme="dark"]',
+					cssLayer: false
 				}
             }
         }),

@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+#Src folder & file
+/src/app/shared/utils/copyright.md
+
 # Node
 /node_modules
 npm-debug.log

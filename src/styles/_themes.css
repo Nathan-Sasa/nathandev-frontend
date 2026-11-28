@@ -1,0 +1,62 @@
+/* ========================================
+   NATHANDEV — THEME SYSTEM
+======================================== */
+
+@custom-variant dark (
+    &:where(
+        [data-theme="dark"],
+        [data-theme="dark"] *
+    )
+);
+
+/* LIGHT THEME */
+[data-theme="light"],
+:root:not([data-theme]) {
+    color-scheme: light;
+
+    --nth-background: #F7F8FA;
+    --nth-surface: #FFFFFF;
+    --nth-surface-muted: #EDF0F4;
+
+    --nth-content: #202936;
+    --nth-muted: #66717F;
+    --nth-border: #E3E7EC;
+
+    --nth-primary: #E88970;
+    --nth-secondary: #287C78;
+
+    --nth-success: #27865C;
+    --nth-warning: #A96D0B;
+    --nth-danger: #C43E46;
+    --nth-info: #236FAF;
+    --nth-active: var(--color-teal-500);
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --nth-background: #11141B;
+    --nth-surface: #191E28;
+    --nth-surface-muted: #252D3A;
+
+    --nth-content: #F1F3F6;
+    --nth-muted: #A4ADBA;
+    --nth-border: #303846;
+
+    --nth-primary: #E88970;
+    --nth-secondary: #4DB8AB;
+
+    --nth-success: #45B982;
+    --nth-warning: #EAB75C;
+    --nth-danger: #F0787D;
+    --nth-info: #65A9E8;
+    --nth-active: var(--color-teal-300);
+}
+
+
+.t {
+    color: #E88970;
+    color: #D9775F;
+    color: hsla(177, 51%, 32%, 0.231);
+}

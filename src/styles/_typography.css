@@ -1,0 +1,119 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@font-face {
+    font-family: 'Poppins Light';
+    src: url('../../public/assets/fonts/poppins/Poppins-Light.ttf')
+    /* src: url('../../../public/assets/fonts/poppins/Poppins-Regular.ttf'); */
+}
+@font-face {
+    font-family: 'Poppins Regular';
+    src: url('../../public/assets/fonts/poppins/Poppins-Regular.ttf');
+}
+@font-face {
+    font-family: 'Poppins Medium';
+    src: url('../../public/assets/fonts/poppins/Poppins-Medium.ttf');
+}
+@font-face {
+    font-family: 'Poppins Semibold';
+    src: url('../../public/assets/fonts/poppins/Poppins-SemiBold.ttf');
+}
+@font-face {
+    font-family: 'Poppins Bold';
+    src: url('../../public/assets/fonts/poppins/Poppins-Bold.ttf');
+}
+
+
+/* ========================================
+   NATHANDEV — TYPOGRAPHY
+======================================== */
+
+html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+body {
+    /* color: var(--nth-content); */
+    font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    /* color: var(--nth-content); */
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: var(--text-h1);
+}
+
+h2 {
+    font-size: var(--text-h2);
+}
+
+h3 {
+    font-size: var(--text-h3);
+}
+
+h4 {
+    font-size: var(--text-h4);
+}
+
+p {
+    color: var(--nth-muted);
+    line-height: 1.7;
+}
+
+small {
+    font-size: var(--text-small);
+}
+
+code,
+pre {
+    font-family: var(--font-mono);
+}
+
+a {
+    color: var(--nth-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--brand-corail);
+}
+
+
+
+/* body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+code, pre {
+    font-family: var(--font-mono);
+} */
