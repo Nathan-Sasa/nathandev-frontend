@@ -1,0 +1,22 @@
+<span
+    class="flex items-center gap-xs"
+    >
+    <label 
+        for="lang">
+        <p-button 
+            [label]="languageService.language() === 'fr' ? '🇫🇷' : '🇬🇧'"
+            size="small"
+            severity="secondary"
+            [outlined]="true"
+        />
+    </label>
+    <select
+        id="lang"
+        [value]="languageService.language()"
+        (change)="onLanguageChange($event)"
+        aria-label="Choose language"
+        >
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+    </select>
+</span>

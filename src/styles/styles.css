@@ -6,12 +6,10 @@
 @import "@openng/icons/openng-icons.css";
 
 /* Global reset */
-/* @import "../src/styles/_token.css";
-@import "../src/styles/_themes.css";
-@import "../src/styles/_typography.css"; */
 @import "./_token.css";
 @import "./_themes.css";
 @import "./_typography.css";
+@import "./_custom_classes.css";
 
 
 *,
@@ -55,7 +53,7 @@ svg {
 }
 
 ::selection {
-    background-color: var(--brand-primary);
+    background-color: var(--nth-primary);
     color: #11141B;
 }
 

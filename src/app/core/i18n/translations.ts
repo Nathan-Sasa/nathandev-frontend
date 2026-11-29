@@ -1,0 +1,39 @@
+export const translations = {
+    fr: {
+        nav: {
+            home: 'Accueil',
+            about: 'À propos',
+            projects: 'Projets',
+            contact: 'Contact',
+        },
+        hero: {
+            greeting: 'Bonjour, je suis',
+            role: 'Développeur web frontend',
+            description: 'Je conçois des expériences web modernes et accessibles.',
+        },
+        mode: {
+            light: 'Claire',
+            dark: 'Sombre',
+            system: 'Système'
+        }
+    },
+
+    en: {
+        nav: {
+            home: 'Home',
+            about: 'About',
+            projects: 'Projects',
+            contact: 'Contact',
+        },
+        hero: {
+            greeting: 'Hello, I am',
+            role: 'Frontend web developer',
+            description: 'I build modern and accessible web experiences.',
+        },
+        mode: {
+            light: 'Light',
+            dark: 'Dark',
+            system: 'System'
+        }
+    },
+} as const;

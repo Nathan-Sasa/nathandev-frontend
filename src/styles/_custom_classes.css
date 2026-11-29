@@ -1,0 +1,7 @@
+.nth-card {
+    background: color-mix(in oklab, var(--color-nth-surface) 60%, transparent);
+    border: 1px solid var(--color-nth-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    backdrop-filter: blur(8px);
+}

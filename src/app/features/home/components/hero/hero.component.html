@@ -1,32 +1,3 @@
-<!-- <section class="bg-nth-background text-nth-content py-big">
-  <div class="nth-container">
-    <div class="rounded-lg border border-nth-border bg-nth-surface p-lg">
-
-      <span class="text-nth-secondary text-label">
-        DÉVELOPPEUR WEB FRONTEND
-      </span>
-
-      <h1 class="text-h1 mt-md">
-        Bonjour, je suis Jonathan.
-      </h1>
-
-      <p class="mt-sm text-nth-muted">
-        Je conçois des applications web modernes.
-      </p>
-
-      <div class="mt-lg flex flex-wrap gap-md">
-        <button class="rounded-md bg-nth-primary px-lg py-sm text-white">
-          Découvrir mes projets
-        </button>
-
-        <span class="rounded-full border border-nth-border px-md py-xs">
-          Angular
-        </span>
-      </div>
-
-    </div>
-  </div>
-</section> -->
 
 <section
     class="nth-container flex flex-col lg:flex-row relative py-section-y"
@@ -42,21 +13,28 @@
             <h2 class="w-fit text-nth-secondary border-b-8 border-nth-primary">{{heroContent().title}}</h2>
         </div>
 
-        <span class="rounded-lg border border-nth-border bg-nth-surface p-lg">
-            <p>{{heroContent().salutation}} <strong class="text-nth-content">{{heroContent().fullName}}</strong>. {{heroContent().description}}</p>
+        <span class="nth-card">
+            <!-- <p>{{heroContent().salutation}} <strong class="text-nth-content">{{heroContent().fullName}}</strong>. {{heroContent().description}}</p> -->
+            <p>{{i18n.translations().hero.greeting}} <strong class="text-nth-content">{{heroContent().fullName}}</strong>. {{i18n.translations().hero.description}}</p>
         </span>
 
         <div
             class="flex gap-6"
             >
-            <button class="bg-nth-primary text-slate-800 p-2 rounded-sm flex items-center gap-2">
-                Decouvrir mes projets
-                <i class="pi pi-arrow-up-right"></i>
-            </button>
-            <button class="hidden lg:flex items-center gap-2 border border-nth-border p-2 rounded-sm">
-                Télécharger CV 
-                <i class="pi pi-download"></i>
-            </button>
+			<p-button 
+				label="Découvrir mes projets"
+				severity="primary"
+				icon="pi pi-arrow-up-right"
+				iconPos="right"
+			/>
+			<p-button 
+				label="Télécharger CV "
+				severity="secondary"
+				[outlined]="true"
+				icon="pi pi-download"
+				iconPos="right"
+				class="hidden lg:flex"
+			/>
         </div>
     </div>
     <div

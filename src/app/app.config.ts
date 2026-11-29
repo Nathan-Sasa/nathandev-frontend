@@ -1,11 +1,13 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection, LOCALE_ID } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient, withXhr } from '@angular/common/http';
+import { provideHttpClient, withXhr, withInterceptors } from '@angular/common/http';
 import { withInMemoryScrolling } from '@angular/router';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import { NathandevPreset } from './core/theme/nathandev-preset';
 import { registerLocaleData } from '@angular/common';
 import localeFr from '@angular/common/locales/fr';
+
+import { languageInterceptor } from './core/interceptors/language.interceptor'
 
 import { routes } from './app.routes';
 
@@ -22,7 +24,12 @@ export const appConfig: ApplicationConfig = {
 				anchorScrolling: 'enabled',
 			}),
 		),
-		provideHttpClient(withXhr()),
+		provideHttpClient(
+			withXhr(),
+			// withInterceptors([
+			// 	languageInterceptor
+			// ])
+		),
 		provideOptimus({
             theme: {
                 preset: NathandevPreset,

@@ -1,5 +1,6 @@
-import { Component, effect, inject, input } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { ThemeAppService, AppTheme } from '../../../core/theme/themeApp.service';
+import { LanguageService } from '../../../core/i18n/language.service'
 
 import { Button } from '@openng/optimus-ui/button'
 
@@ -13,6 +14,7 @@ import { Button } from '@openng/optimus-ui/button'
 })
 export class SwitchThemeComponent {
 
+    readonly i18n = inject(LanguageService)
 	themeAppService = inject(ThemeAppService)
 	appTheme = AppTheme
 
@@ -20,7 +22,7 @@ export class SwitchThemeComponent {
 	themeNumber: number = 1
 
 	hasText = input<boolean>(true)
-	text: string = 'System'
+	text = signal<string>(this.i18n.translations().mode.system)
 
 	constructor() {
 		effect(() => {
@@ -45,25 +47,25 @@ export class SwitchThemeComponent {
                 this.themeAppService.setLightTheme()
                 this.themeNumber = 2
                 this.icon = 'pi pi-sun'
-				this.text = 'Light'
+				this.text.set(this.i18n.translations().mode.light)
                 break
             case 'Dark':
                 this.themeAppService.setDarkTheme()
                 this.themeNumber = 3
                 this.icon = 'pi pi-moon'
-				this.text = 'Dark'
+				this.text.set(this.i18n.translations().mode.dark)
                 break
             case 'System':
                 this.themeAppService.setSystemTheme()
                 this.themeNumber = 1
                 this.icon = 'pi pi-desktop'
-				this.text = 'System'
+				this.text.set(this.i18n.translations().mode.system)
                 break
             default :
                 this.themeAppService.setSystemTheme()
                 this.themeNumber = 1
                 this.icon = 'pi pi-desktop'
-				this.text = 'System'
+				this.text.set(this.i18n.translations().mode.system)
                 break
         }
     }

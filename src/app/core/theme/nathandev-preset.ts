@@ -104,6 +104,17 @@ export const NathandevPreset = definePreset(Aura, {
                     },
                     root: {
                         borderRadius: '8px',
+                        secondary: {
+                            color: '#202936',
+                            // hoverColor: '#F7F2EC',
+                            // activeColor: '#F7F2EC',
+                            // background: '{teal.700}',
+                            borderColor: '#E3E7EC',
+                            // hoverBackground: '{teal.800}',
+                            // hoverBorderColor: '{teal.800}',
+                            // activeBackground: '{teal.900}',
+                            // activeBorderColor: '{teal.900}',
+                        },
                         success: {
                             background: '{teal.600}',
                             borderColor: '{teal.600}',
@@ -176,16 +187,16 @@ export const NathandevPreset = definePreset(Aura, {
                     },
                     root: {
                         borderRadius: '8px',
-                        primary: {
-                            color: '#F7F2EC',
-                            hoverColor: '#F7F2EC',
-                            activeColor: '#F7F2EC',
-                            background: '{welkom.600}',
-                            borderColor: '{welkom.600}',
-                            hoverBackground: '{welkom.700}',
-                            hoverBorderColor: '{welkom.700}',
-                            activeBackground: '{welkom.800}',
-                            activeBorderColor: '{welkom.800}',
+                        secondary: {
+                            color: '#F1F3F6',
+                            // hoverColor: '#F7F2EC',
+                            // activeColor: '#F7F2EC',
+                            // background: '{teal.700}',
+                            borderColor: '#303846',
+                            // hoverBackground: '{teal.800}',
+                            // hoverBorderColor: '{teal.800}',
+                            // activeBackground: '{teal.900}',
+                            // activeBorderColor: '{teal.900}',
                         },
                         success: {
                             color: '#F7F2EC',
@@ -235,6 +246,6 @@ export const NathandevPreset = definePreset(Aura, {
                 }
 
             }
-        },
+        }
     }
 });

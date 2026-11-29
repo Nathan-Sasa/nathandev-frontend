@@ -2,6 +2,7 @@
     <p-button
         [icon]="icon"
         severity="secondary"
+        [outlined]="true"
         routerLink="/auth"
         (onClick)="changeMode()"
         size="small" 
@@ -10,7 +11,7 @@
     @if (hasText()) {
         <span (click)="changeMode()" class="cursor-pointer">
             <p>
-                {{text}}
+                {{text()}}
             </p>
         </span>
     }

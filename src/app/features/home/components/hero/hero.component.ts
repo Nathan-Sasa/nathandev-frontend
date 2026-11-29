@@ -1,12 +1,20 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { IHeroContent } from '../../models/hero.model';
+import { LanguageService } from '../../../../core/i18n/language.service'
+
+import { Button } from '@openng/optimus-ui/button';
 
 @Component({
-    imports: [],
+    imports: [
+        Button
+    ],
     selector: 'nth-hero',
     styleUrl: './hero.component.css',
     templateUrl: './hero.component.html',
 })
 export class HeroComponent {
-	heroContent = input.required<IHeroContent>()
+
+    readonly i18n = inject(LanguageService)
+
+	heroContent = input.required<IHeroContent>() 
 }
