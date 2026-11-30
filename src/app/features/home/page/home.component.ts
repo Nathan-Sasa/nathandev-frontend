@@ -3,7 +3,9 @@ import { AppInfo } from '../../../shared/utils/app.info';
 import { HeroComponent } from '../components/hero/hero.component';
 import { IHeroContent } from '../models/hero.model';
 import { HomePageService } from '../service/home-page.service';
-import { takeUntil } from 'rxjs';
+import { takeUntil, tap } from 'rxjs';
+import { LanguageService } from '../../../core/i18n/language.service';
+import { toSignal } from '@angular/core/rxjs-interop'
 
 @Component({
  	imports: [
@@ -18,37 +20,32 @@ export class HomeComponent {
     private readonly destroyRef = inject(DestroyRef)
 
     private readonly homePageService = inject(HomePageService)
+    private readonly i18n = inject(LanguageService)
 
 	readonly appInfo = AppInfo 
 
-    heroContent = signal<IHeroContent>(<IHeroContent>{})
+    protected loading = signal<boolean>(true)
 
+    defaultHeroValues = signal<IHeroContent>(<IHeroContent>{})
+    
+    heroContent = toSignal(this.homePageService.getHeroResource().pipe(tap(() => this.loading.set(false))), {initialValue: this.defaultHeroValues()})
+    
     constructor() {
-        this.loadHeroResource()
-        this.heroContent.set({
-            avatar: '/assets/images/avatar/avatar.png',
-            firstName: 'Jonathan',
-            lastName: 'BIKUTA',
-            fullName: 'Jonathan BIKUTA SASA',
-            pseudo: 'Nathandev',
-            salutation: 'Bonjour, je suis ',
-            status: 'Disponible pour opportunités',
-            title: 'Développeur Web',
-            tools: [
-                {
-                    name: 'Angular',
-                    logo: '',
-                    color: 'pink-600'
-                }
-            ],
-            media: [
-                {
-                    name: 'linkedIn',
-                    logo: 'pi pi-linkedin',
-                    link: ''
-                }
-            ],
-            description: 'Je conçois des applications web modernes, avec une attention particulière portée à l\'expérience utilisateur et à la qualité du code.'
+        // this.loadHeroResource()
+        this.defaultHeroValues.set({
+            bio: {
+                name: 'BIKUTA',
+                lastName: 'SASA',
+                fullName: 'Jonathan BIKUTA SASA',
+                pseudo: 'Nathandev',
+                salutation: this.i18n.translations().hero.greeting,
+                status: 'Disponible pour opportunités',
+                bio: this.i18n.translations().hero.description,
+                title: this.i18n.translations().hero.role,
+                avatar: '/assets/images/avatar/avatar.png'
+            } ,
+            technologies: [],
+            media: []
         })
     }
 

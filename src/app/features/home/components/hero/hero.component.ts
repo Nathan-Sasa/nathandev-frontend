@@ -14,7 +14,8 @@ import { Button } from '@openng/optimus-ui/button';
 })
 export class HeroComponent {
 
-    readonly i18n = inject(LanguageService)
+    // readonly i18n = inject(LanguageService)
 
 	heroContent = input.required<IHeroContent>() 
+    loading = input.required<boolean>()
 }

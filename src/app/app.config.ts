@@ -26,9 +26,9 @@ export const appConfig: ApplicationConfig = {
 		),
 		provideHttpClient(
 			withXhr(),
-			// withInterceptors([
-			// 	languageInterceptor
-			// ])
+			withInterceptors([
+				languageInterceptor
+			])
 		),
 		provideOptimus({
             theme: {

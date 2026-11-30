@@ -1,16 +1,20 @@
 import { IMedia } from "../../../shared/models/media.model"
-import { ITools } from "../../../shared/models/tools.model"
+import { ITechnologies } from "../../../shared/models/technologies.model"
 
 export interface IHeroContent {
-    avatar: string
-    description: string
-    status: string
-    firstName: string
-    fullName: string
+    bio: bioHero
+    media: IMedia[]
+    technologies: ITechnologies[]
+}
+
+interface bioHero {
+    name: string
     lastName: string
+    fullName: string
     pseudo: string
     title: string
+    status: string
+    bio: string
     salutation: string
-    media: IMedia[]
-    tools: ITools[]
+    avatar: string
 }
