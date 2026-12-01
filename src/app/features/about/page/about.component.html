@@ -4,10 +4,30 @@
         class="w-full"
         >
         <div
-            class="nth-container"
-            >
-            <h2>At Home</h2>
+            class="nth-container flex items-center justify-between"
+            > 
+            <div>
+                <h2 class="text-hero">At Home</h2>
+                <div class="min-h-16 w-96 nth-card">
+                    <p
+                        nthTextWriter
+                        [words]="['Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis, facere.']"
+                        [typeSpeed]="60"
+                        [deleteSpeed]="30"
+                        [betweenDelay]="700"
+                        [wordDelay]="2500"
+                        (typingStateChange)="isAvatarSpeaking.set($event)"
+                        >
+
+                    </p>
+                </div>
+            </div>
+            <nth-avatar
+                [isSpeaking]="isAvatarSpeaking()"
+                class="w-1/2"
+            />
         </div>
+        <!-- <div class="h-96"></div> -->
     </section>
 }
 
