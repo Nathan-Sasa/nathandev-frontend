@@ -17,7 +17,7 @@ import { TextWriterDirective } from '../../../../shared/directives/textwriter.di
 })
 export class HeroComponent {
 
-    // readonly i18n = inject(LanguageService)
+    readonly i18n = inject(LanguageService)
 
 	heroContent = input.required<IHeroContent | null>() 
     loading = input.required<boolean>()

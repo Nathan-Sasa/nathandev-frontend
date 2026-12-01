@@ -96,14 +96,14 @@
             >
             @if (!loading() && heroContent()?.bio) {
                 <p-button 
-                    label="Découvrir mes projets"
+                    [label]="i18n.translations().components.buttons.projects"
                     severity="primary"
                     icon="pi pi-arrow-up-right"
                     iconPos="right"
                 />
                 <a 
                     pButton
-                    label="Télécharger CV "
+                    [label]="i18n.translations().components.buttons.download"
                     severity="secondary"
                     [outlined]="true"
                     icon="pi pi-download"

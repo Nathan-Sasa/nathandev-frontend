@@ -6,10 +6,12 @@ import { HomePageService } from '../service/home-page.service';
 import { catchError, of, takeUntil, tap } from 'rxjs';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { toSignal } from '@angular/core/rxjs-interop'
+import { AboutComponent } from '../../about/page/about.component';
 
 @Component({
  	imports: [
-        HeroComponent
+        HeroComponent,
+        AboutComponent
     ],
     selector: 'nth-home',
     styleUrl: './home.component.css',

@@ -22,7 +22,7 @@ export class SwitchThemeComponent {
 	themeNumber: number = 1
 
 	hasText = input<boolean>(true)
-	text = signal<string>(this.i18n.translations().mode.system)
+	text = signal<string>(this.i18n.translations().config.mode.system)
 
 	constructor() {
 		effect(() => {
@@ -47,25 +47,25 @@ export class SwitchThemeComponent {
                 this.themeAppService.setLightTheme()
                 this.themeNumber = 2
                 this.icon = 'pi pi-sun'
-				this.text.set(this.i18n.translations().mode.light)
+				this.text.set(this.i18n.translations().config.mode.light)
                 break
             case 'Dark':
                 this.themeAppService.setDarkTheme()
                 this.themeNumber = 3
                 this.icon = 'pi pi-moon'
-				this.text.set(this.i18n.translations().mode.dark)
+				this.text.set(this.i18n.translations().config.mode.dark)
                 break
             case 'System':
                 this.themeAppService.setSystemTheme()
                 this.themeNumber = 1
                 this.icon = 'pi pi-desktop'
-				this.text.set(this.i18n.translations().mode.system)
+				this.text.set(this.i18n.translations().config.mode.system)
                 break
             default :
                 this.themeAppService.setSystemTheme()
                 this.themeNumber = 1
                 this.icon = 'pi pi-desktop'
-				this.text.set(this.i18n.translations().mode.system)
+				this.text.set(this.i18n.translations().config.mode.system)
                 break
         }
     }

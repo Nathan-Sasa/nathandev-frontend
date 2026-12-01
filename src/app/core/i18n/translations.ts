@@ -10,12 +10,21 @@ export const translations = {
             greeting: 'Bonjour, je suis',
             role: 'Développeur web frontend',
             description: 'Je conçois des expériences web modernes et accessibles.',
-            status: 'disponible pour opportunités '
+            status: 'disponible pour opportunités ',
         },
-        mode: {
-            light: 'Claire',
-            dark: 'Sombre',
-            system: 'Système'
+        config: {
+            mode: {
+                light: 'Claire',
+                dark: 'Sombre',
+                system: 'Système'
+            }
+        },
+        components: {
+            buttons: {
+                projects: 'Voir mes projets',
+                contact: 'Contactez-moi',
+                download: 'Télécharger mon CV',
+            }
         }
     },
 
@@ -32,10 +41,19 @@ export const translations = {
             description: 'I build modern and accessible web experiences.',
             status: 'available for opportunity'
         },
-        mode: {
-            light: 'Light',
-            dark: 'Dark',
-            system: 'System'
+        config: {
+            mode: {
+                light: 'Light',
+                dark: 'Dark',
+                system: 'System'
+            }
+        },
+        components: {
+            buttons: {
+                projects: 'See my projects',
+                contact: 'Contact me',
+                download: 'Download my CV',
+            }
         }
     },
 } as const;
