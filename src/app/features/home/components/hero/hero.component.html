@@ -8,11 +8,11 @@
         >
         <span 
             role="status"
-            [aria-label]="heroContent().bio.status"
+            [aria-label]=" heroContent()?.bio!.status!"
             class="w-fit px-2 rounded-full bg-nth-active/15 text-nth-active"
             >
-            @if (!loading()) {
-                {{heroContent().bio.status}}
+            @if (!loading() && heroContent()?.bio) {
+                {{heroContent()?.bio!.status!.toLocaleLowerCase()}}
             } @else {
                 <div class="w-44 h-4 rounded-lg m-sm nth-skeleton-secondary-bg"></div>
             }
@@ -21,8 +21,9 @@
             class="flex flex-col"
             >
             <h1 class="text-nth-primary">
-                @if (!loading()) {
-                    {{heroContent().bio.pseudo}}
+                @if (!loading() && heroContent()?.bio) {
+                    {{heroContent()?.bio.pseudo}}
+                    {{getLoading(loadingSet())}}
                 }@else {
                     <div
                         class="flex items-end gap-sm h-fit"
@@ -33,46 +34,95 @@
                 }
             </h1>
             <h2 class="w-fit text-nth-secondary border-b-8 border-nth-primary">
-                @if (!loading()) {
-                    {{heroContent().bio.title}}
+                @if (!loading() && heroContent()?.bio) {
+                    {{heroContent()?.bio.title}}
                 }@else {
                     <div class="w-60 h-5 rounded-sm mb-xs mt-sm nth-skeleton-bg"></div>
                 }
             </h2>
         </div>
 
-        <span class="nth-card">
-            @if (!loading()){
-                <p>
-                    {{heroContent().bio.salutation}} <strong class="text-nth-content">{{heroContent().bio.fullName}}</strong>. {{heroContent().bio.bio}}
+        
+
+        @if (!loading() && heroContent()?.bio){
+            <span class="nth-card min-h-16">
+                <p
+                    nthTextWriter
+                    [words]="[heroContent()!.bio.salutation + ' ' + heroContent()!.bio.fullName, heroContent()!.bio.bio]"
+                    [typeSpeed]="60"
+                    [deleteSpeed]="30"
+                    [betweenDelay]="700"
+                    [wordDelay]="2500"
+                    >
+                    <!-- {{heroContent()?.bio.salutation}} <strong class="text-nth-content">{{heroContent()?.bio.fullName}}</strong>. {{heroContent()?.bio.bio}} -->
                 </p>
-            } @else {
+            </span>
+        } @else {
+            <span class="nth-card min-h-16">
                 <div class="flex flex-col gap-md">
                     <div class="w-8/10 h-3 rounded-sm nth-skeleton-bg"></div>
                     <div class="w-10/10 h-3 rounded-sm nth-skeleton-bg"></div>
                     <div class="w-6/10 h-3 rounded-sm nth-skeleton-bg"></div>
                 </div>
-            }
-        </span>
+            </span>
+        }
+        
+
+        @if (!loading() && heroContent()?.media) {
+            <div
+                role="list"
+                title="list social media"
+                class="flex items-center gap-lg"
+                >
+                @for (media of heroContent()!.media; track $index) {
+                    <a 
+                        pButton
+                        [ariaLabel]="media.name"
+                        [href]="media.link"
+                        target="_blank"
+                        [icon]="media.icon"
+                        severity="secondary"
+                        [outlined]="true"
+                        class="hover:border-nth-primary"
+                        >
+                    </a>
+                }
+            </div>
+        }
+
 
         <div
             class="flex gap-6"
             >
-            @if (!loading()) {
+            @if (!loading() && heroContent()?.bio) {
                 <p-button 
                     label="Découvrir mes projets"
                     severity="primary"
                     icon="pi pi-arrow-up-right"
                     iconPos="right"
                 />
-                <p-button 
+                <a 
+                    pButton
                     label="Télécharger CV "
                     severity="secondary"
                     [outlined]="true"
                     icon="pi pi-download"
                     iconPos="right"
                     class="hidden lg:flex"
-                />
+                    href="assets/doc/CV_Jonathan_Bikuta_Sasa_ATS.pdf"
+                    download="CV_Jonathan_Bikuta_Sasa_ATS.pdf"
+                    target="_blank"
+                    >
+
+                </a>
+                <!-- <p-button 
+                    label="Télécharger CV "
+                    severity="secondary"
+                    [outlined]="true"
+                    icon="pi pi-download"
+                    iconPos="right"
+                    class="hidden lg:flex"
+                /> -->
             }
         </div>
     </div>
@@ -81,7 +131,7 @@
     <div
         class="w-full lg:w-2/5 flex flex-col gap-6 items-center justify-center"
         >
-        @if (!loading()) {
+        @if (!loading() && heroContent()?.bio) {
             <span
                 class="w-full overflow-hidden relative"
                 >
@@ -98,7 +148,7 @@
                         ></path>
                     </svg>
                     <img 
-                        [src]="heroContent().bio.avatar" 
+                        [src]="heroContent()?.bio.avatar" 
                         alt="Nathandev avatar"
                         class="absolute top-1/2 -translate-y-1/2 aspect-auto scale-120 border!"
                     >

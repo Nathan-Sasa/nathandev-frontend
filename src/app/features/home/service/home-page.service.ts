@@ -1,7 +1,8 @@
 import { inject, Service } from '@angular/core';
 import { environment } from '../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { delay, Observable } from 'rxjs';
+import { IHeroContent } from '../models/hero.model';
 
 @Service()
 export class HomePageService {
@@ -10,7 +11,8 @@ export class HomePageService {
 
     private readonly heroApiUrl = environment.apisUrl.homePageApisUrl.hero
 
-    getHeroResource(): Observable<any> {
-        return this.http.get<any>(this.heroApiUrl)
+    getHeroResource(): Observable<IHeroContent> {
+        return this.http.get<IHeroContent>(this.heroApiUrl)
+            // .pipe(delay(8000))
     }
 }

@@ -10,6 +10,7 @@ export const translations = {
             greeting: 'Bonjour, je suis',
             role: 'Développeur web frontend',
             description: 'Je conçois des expériences web modernes et accessibles.',
+            status: 'disponible pour opportunités '
         },
         mode: {
             light: 'Claire',
@@ -29,6 +30,7 @@ export const translations = {
             greeting: 'Hello, I am',
             role: 'Frontend web developer',
             description: 'I build modern and accessible web experiences.',
+            status: 'available for opportunity'
         },
         mode: {
             light: 'Light',

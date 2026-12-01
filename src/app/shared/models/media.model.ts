@@ -1,5 +1,6 @@
 export interface IMedia {
     name: string
-    logo: string
+    userName: string
+    icon: string
     link: string
 }
